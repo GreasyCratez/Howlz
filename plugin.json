@@ -1,0 +1,28 @@
+{
+  "name": "Howlz",
+  "manufacturer": "GreasyCratez",
+  "version": "0.1.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "Hwlz",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "HOWLZ",
+  "knobs": [
+    { "parameter": 3, "label": "Type" },
+    { "parameter": 2, "label": "Onset" },
+    { "parameter": 1, "label": "Gain" }
+  ],
+  "shiftKnobs": [
+    { "parameter": 12, "label": "Hang" },
+    { "parameter": 13, "label": "Drive" },
+    { "parameter": 14, "label": "Tone" }
+  ],
+  "file32": "VST/howlz-arm32.so",
+  "file64": "VST/howlz-arm64.so",
+  "description": "Controlled feedback generator in the style of the natural-feedback pedal: it hears the note you play (or the hit, or the sample) and grows amp-style feedback out of it at the harmonic you pick (Sub, 1st, 2nd, 3rd, 5th, or a natural one that wanders), over an ONSET time you set or a note value at the MPC's tempo. GAIN, ONSET, TYPE, DRY and MOMENTARY like the pedal, plus Track / Scale / Key modes so drums and samples howl in key, Hang up to Hold, Drive, Tone, Sway, Width, Sens and a BENT page of bends. The howl is level-limited and can never run away.",
+  "author": "GreasyCratez",
+  "url": "",
+  "license": "MIT"
+}

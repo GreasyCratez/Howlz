@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "howlz",
+  "kind": "effect",
+  "style": "distortion",
+  "family": "Drive",
+  "tags": [
+    "feedback",
+    "self-oscillation",
+    "drone",
+    "tempo-sync",
+    "scales",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "clap": [
+    "audio-effect",
+    "distortion",
+    "pitch-shifter",
+    "stereo"
+  ],
+  "vst3": "Fx|Distortion|Pitch Shift"
+}
