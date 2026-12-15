@@ -112,3 +112,40 @@ not a copy of the pedal's panel:
 - OUTBOARD (second press of PEDAL): FOLLOW (Track, Root, Scale, Octave), BLOOM (Sync, Hang, Sway, Sens) and AMP
   (Drive, Tone, Width, Level), one Q-Link column each;
 - BENT: a tweed board, REV GC-86, a wolf howling at the moon.
+
+## Reskin 2026-12-14 (0.2.0): the real pedal, in 3D
+
+Asked for by the user on 2026-12-14: "redo the UI on Howlz, follow the junkz formula and also add the new logo ...
+try to replicate the original pedal as best as you can". The 0.1.0 face above (tolex, cream knobs) was our own
+design; 0.2.0 replaces it with the real box, drawn by the route of Junkz 0.2.0 (handbook
+`references/pedal-3d-process.md`). Skin only: no DSP, parameter or Q-Link change (`skins/Q-Links.json` is
+byte-identical to 0.1.0, checked with `cmp`).
+
+Reference: the maker's straight-down product photo, viewed in a browser and kept as a screenshot in
+`briefs/Howlz-ref/photo_front.jpg` (never shipped). Files: `tools/face_geom.py` (positions, measured off the photo),
+`tools/face_paint.py` (the flat print), `tools/render_pedal.py` (Blender 5.1, own model), `tools/chassis/` (the
+checked-in plate, anchors and toggle patches), `tools/make_skin.py` (live parts + the control deck).
+
+| Part | Real pedal | Howlz 0.2.0 |
+|---|---|---|
+| Enclosure | compact die-cast box, brushed aluminium top, black screen print | the same: brushed aluminium (anisotropic metal, a big overhead reflector so it reads bright), ink non-metallic with little sheen |
+| Frame | heavy black border, screw rosettes with scrollwork in the corners | the same, simpler scrolls |
+| Top banner | black plate with the maker's name | black plate, **the Greasy.wtf mark knocked out of it** (104 face units wide, about 100 px on screen) |
+| Feedback LEDs | ten red LEDs in a column, a scale line with arrows, FEEDBACK printed sideways | the same; live: the whole column lights while ENGAGE is on, hottest at the bottom |
+| Waves | a column of engraved waves | the same, tight at the top, wide at the bottom |
+| Centre strip | black, MOMENTARY and DRY toggles, ON / OFF | the same; both toggles are rendered in each position and swap live |
+| RANGE | concentric knob: GAIN ring, ONSET cap, ring / cap icons | the same; GAIN pointer on the ring (hidden where the cap stands in front of it), ONSET pointer on the cap |
+| TYPE | knurled black knob, SUB 1ST 2ND 3RD 5TH NAT LOW NAT HI round it | the same |
+| Wordmark | the product name in tall condensed black letters on a rising ribbon between engraved bands | **HOWLZ** in the same manner (Archivo Black squeezed and sheared, solid black) |
+| Foot | black field with etched ornament, the footswitch in a ring, a tilted tag-line plate, TRUE BYPASS | black field; **our spin: a wolf howling at the full moon** etched on the left (the BENT page's mascot); the plate says STACK / FEEDBACK / HOWLER; ENGAGE under the switch |
+| Footswitch | chrome, big hex nut | the same |
+
+Still different, on purpose or for now: the real foot ornament is a denser etching than ours; the real wordmark ribbon
+curves, ours is a straight rise; the real LEDs show the feedback rising, ours show ENGAGE (the plugin has no output
+meter parameter). Our marks and lettering replace the maker's.
+
+Screen: the pedal on the left of both PEDAL screens, a black CONTROL DECK on the right in the same Q-Link columns
+as before (PEDAL: Gain / Type, Onset / Dry / Moment, Engage; second press of PEDAL, OUTBOARD: Follow, Bloom, Amp),
+with a brushed-aluminium card that explains the TYPE harmonics (PEDAL) or our extras (OUTBOARD). BENT untouched.
+Built 2026-12-14: build_all clean (validator 0 / 0, host_sim 20 PASS), desktop snap OK. Not yet seen on an MPC screen.
+

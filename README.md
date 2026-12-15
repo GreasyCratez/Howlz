@@ -15,9 +15,8 @@ plus the amp itself (Drive, Tone, Sway, Width). The BENT page holds seven circui
 
 Not affiliated with or endorsed by the makers of the original hardware.
 
-**Status:** 0.1.0 (2026-12-14): built and tested offline 2026-12-14 (DSP tests pass, validator clean on the skin and
-Q-Links, host_sim PASS on a PC build). The MPC builds are not made yet, so it has not been installed on an MPC or heard
-on one.
+**Status:** 0.2.0 (2026-12-14): built and tested offline (DSP tests pass, validator clean on the skin and Q-Links,
+host_sim PASS) and tried on an MPC Key 61 (firmware 3.10.1.12). First public release.
 
 ## Requirements
 
@@ -115,9 +114,11 @@ The pedal's DSP board after a circuit bender got to it (REV GC-86). Bend down = 
 
 ## Look
 
-Our own design, not the pedal's panel: a black tolex amp face with cream knobs and one amber light, the wordmark
-"howlz" with a speaker cone for the o, and an OUTBOARD panel (FOLLOW, BLOOM, AMP). The BENT page is a tweed board with
-a wolf howling at the moon in the copper.
+0.2.0: the pedal as a 3D object, after the real natural-feedback pedal: a brushed aluminium box under a black
+screen print, the feedback LED column (lit while engaged), the concentric RANGE knob (GAIN ring, ONSET cap), the TYPE
+selector, two chrome toggles and the footswitch, with the Greasy.wtf mark in the top banner and a wolf howling at the
+moon at its foot. A black control deck beside it holds the Q-Link columns and their values; press PEDAL again for
+OUTBOARD (FOLLOW, BLOOM, AMP). The BENT page is a tweed board with a wolf howling at the moon in the copper.
 
 ## Contact
 
@@ -135,4 +136,6 @@ was used as a reference only.
 
 ## Changes
 
-* **0.1.0** (2026-12-14): first build, not released yet.
+* **0.2.0** (2026-12-14): first public release. A new 3D pedal skin (the route of Junkz); the DSP, parameters and
+  Q-Links are unchanged from the 0.1.0 test build.
+* **0.1.0** (2026-12-14): first build (internal test build, never released).
