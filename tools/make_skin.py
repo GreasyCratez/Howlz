@@ -14,6 +14,9 @@ Moment, C Engage. OUTBOARD (fnKey 0, second press; ours, not on the pedal): A Tr
 Hang / Sway / Sens, C Drive / Tone / Width / Level. Both show the same pedal. BENT (fnKey 1): tools/bent_board.py +
 tools/bent_spec.py, untouched. Q-Links.json is byte-identical to 0.1.0.
 
+0.2.1: both pedal pages lie on the butcher-block desk (tools/chassis/desk.png, tools/desk_wood.py) with wood showing
+round the deck; the pedal is at 95 %. BENT is untouched.
+
 No maker name, logo, product name or copied artwork anywhere.
 
 Usage:  make_skin.py <build/params.json> <out skins dir> [--preview <dir>] [--marker-font <path, mock-ups only>]
@@ -425,17 +428,28 @@ with open(os.path.join(CHASSIS, "anchors.json"), encoding="utf-8") as _f:
     ANCH = json.load(_f)
 FACE_S = 80                               # a face knob's film strip cell (pointer only)
 
-# The deck: right of the pedal
-PX, PY, PW, PH = 386, 8, 886, 612
-COL_X0, COL_PITCH = 404, 172              # Q-Link frames 162 wide, 10 apart
+MARGIN = 26                               # wood showing round the deck
+GAP = 22                                  # wood between the pedal and the deck
+
+
+def _pedal_right():
+    """The pedal's right-most solid pixel on the screen (its side jack), read off the plate."""
+    a = np.asarray(Image.open(os.path.join(CHASSIS, "pedal.png")).convert("RGBA"))[..., 3]
+    return int(np.where((a > 200).any(axis=0))[0].max())
+
+
+# The deck: right of the pedal, on the desk
+PX, PY = _pedal_right() + GAP, MARGIN
+PW, PH = W - MARGIN - PX, HT - 2 * MARGIN
+COL_X0, COL_PITCH = PX + 22, 172          # Q-Link frames 162 wide, 10 apart
 CELL_W = 150
 QPAD = 6
-CARD = (922, 30, 318, 566)
+CARD = (PX + 536, PY + 22, PW - 566, PH - 44)
 # PEDAL deck: up to three rows
-P_ROWS, P_CELL_H, P_KNOB = (98, 252, 406), 140, 72
+P_ROWS, P_CELL_H, P_KNOB = tuple(MARGIN + 80 + 150 * i for i in range(3)), 140, 72
 P_NAME_Y, P_VAL_Y = 92, 106
 # OUTBOARD deck: four rows
-O_ROWS, O_CELL_H, O_KNOB = (96, 222, 348, 474), 116, 56
+O_ROWS, O_CELL_H, O_KNOB = tuple(MARGIN + 80 + 119 * i for i in range(4)), 112, 56
 O_NAME_Y, O_VAL_Y = 72, 86
 VAL_W, VAL_H = 132, 24
 
@@ -871,17 +885,32 @@ def card_print(p, lines):
             y += 10
 
 
+def desk():
+    """Behind everything: the butcher-block desk, lit like the pedal (tools/chassis/desk.png, render_pedal.py --desk)."""
+    im = Image.open(os.path.join(CHASSIS, "desk.png")).convert("RGBA")
+    if im.size != (W, HT):
+        raise ValueError("tools/chassis/desk.png must be %dx%d" % (W, HT))
+    return im
+
+
+def lay_panel(im, pan, x, y):
+    """Lay the deck on the desk: a tight contact shadow and a wider soft one, thrown right and down like the pedal's."""
+    a = pan.getchannel("A")
+    for dx, dy, blur, alpha in ((2, 3, 2.5, 150), (7, 10, 13, 115)):
+        sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        sh.paste((18, 10, 4, alpha), (x + dx, y + dy), a)
+        im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(blur)))
+    im.alpha_composite(pan, (x, y))
+
+
 def draw_page(sub):
     """sub 0: PEDAL deck, 1: OUTBOARD deck. The same rendered pedal on the left of both."""
     plate = Image.open(os.path.join(CHASSIS, "pedal.png")).convert("RGBA")
     if plate.size != (W, HT):
         raise ValueError("tools/chassis/pedal.png must be %dx%d" % (W, HT))
-    im = plate.copy()
-    panel = deck_panel(PW, PH)
-    sh = Image.new("RGBA", (W, HT), (0, 0, 0, 0))
-    sh.paste((0, 0, 0, 190), (PX - 5, PY + 7), panel.getchannel("A"))
-    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(9)))
-    im.alpha_composite(panel, (PX, PY))
+    im = desk()
+    im.alpha_composite(plate)                    # before the deck: its shadow must not dim the deck's labels
+    lay_panel(im, deck_panel(PW, PH), PX, PY)
     sc = screw(14)
     for sx, sy in ((PX + 20, PY + 20), (PX + PW - 20, PY + 20), (PX + 20, PY + PH - 20), (PX + PW - 20, PY + PH - 20)):
         im.alpha_composite(sc, (sx - 7, sy - 7))
@@ -902,12 +931,12 @@ def draw_page(sub):
         p.text((wd["x"] + CELL_W / 2, name_y), NAMES[wd["param"]], 16, SILVER, track=1.6, path=FONT_ARCHIVO)
     # heading, column titles
     title = "THE PEDAL" if sub == 0 else "OUTBOARD"
-    p.text((COL_X0 + 16, 44), title, 26, SILVER, track=2.0, anchor="lm", path=FONT_ARCHIVO)
-    p.text((COL_X0 + 3 * COL_PITCH - 14, 46), "Q-LINK COLUMNS", 15, SILVER_DIM, track=1.8,
+    p.text((COL_X0 + 16, PY + 34), title, 26, SILVER, track=2.0, anchor="lm", path=FONT_ARCHIVO)
+    p.text((COL_X0 + 3 * COL_PITCH - 14, PY + 36), "Q-LINK COLUMNS", 15, SILVER_DIM, track=1.8,
            anchor="rm", path=FONT_SEMI)
-    p.line([(COL_X0 + 8, 64), (COL_X0 + 3 * COL_PITCH - 14, 64)], width=1.2, fill=SILVER_DIM)
+    p.line([(COL_X0 + 8, PY + 51), (COL_X0 + 3 * COL_PITCH - 14, PY + 51)], width=1.2, fill=SILVER_DIM)
     titles = P_TITLES if sub == 0 else tuple(t for t, _ in OUT_COLS)
-    ty = 80 if sub == 0 else 79
+    ty = PY + 63
     for c, t in enumerate(titles):
         cx = col_x(c) + CELL_W / 2
         p.text((cx, ty), t, 15, RED, track=1.8, path=FONT_SEMI)
@@ -915,8 +944,8 @@ def draw_page(sub):
         cx = col_x(2) + CELL_W / 2
         for i, t in enumerate(("THE LED COLUMN", "ON THE PEDAL", "LIGHTS WHILE", "IT IS ENGAGED.", "", "HOLD MODE:", "PUT ENGAGE ON", "A PAD OR Q-LINK")):
             if t:
-                p.text((cx, 278 + i * 22), t, 15, SILVER_DIM, track=0.9, path=FONT_SEMI)
-        p.text((COL_X0 + 16, 588), "GREASYCRATEZ", 15, SILVER_DIM, track=2.6, anchor="lm", path=FONT_SEMI)
+                p.text((cx, P_ROWS[1] + 26 + i * 22), t, 15, SILVER_DIM, track=0.9, path=FONT_SEMI)
+        p.text((COL_X0 + 16, PY + PH - 28), "GREASYCRATEZ", 15, SILVER_DIM, track=2.6, anchor="lm", path=FONT_SEMI)
         card_print(p, PEDAL_CARD)
     else:
         card_print(p, OUT_CARD)
@@ -982,7 +1011,7 @@ def build_tui():
     for name, fk, sub, widgets, bg, rects in pages:
         ch = children_for(widgets, cell_defs)
         tabs.append(obj(("version", 1), ("tabName", name), ("fnKeyIndex", fk), ("fnKeySubIndex", sub),
-                        ("componentDefinition", component_definition([], ch, bgc, bg_image=bg)),
+                        ("componentDefinition", component_definition([], ch, "ff5e4330", bg_image=bg)),
                         ("qlinkBoundsData", rects)))
     defs = list(cell_defs.items())
     defs.append(("knob overlay", overlay_component("KnobOverlay", knob_overlay_data(False), bgc)))

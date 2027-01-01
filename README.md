@@ -1,5 +1,7 @@
 # Howlz
 
+![Howlz](docs/screenshots/howlz.png)
+
 Howlz is a controlled-feedback insert effect for standalone Akai MPCs, in the style of a natural-feedback pedal. Play
 a note into it (a guitar, a bass line, a sample, a synth, even a drum hit) and Howlz grows the sound of an amp feeding
 back out of that note, the way a guitarist gets it by standing in front of a loud stack: it blooms in after the ONSET
@@ -137,6 +139,7 @@ was used as a reference only.
 
 ## Changes
 
+* **0.2.1** (2026-12-31): skin only: the pedal and its control deck lie on a butcher-block desk.
 * **0.2.0** (2026-12-14): first public release. A new 3D pedal skin (the route of Junkz); the DSP, parameters and
   Q-Links are unchanged from the 0.1.0 test build.
 * **0.1.0** (2026-12-14): first build (internal test build, never released).
